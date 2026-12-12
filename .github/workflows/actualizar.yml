@@ -1,0 +1,55 @@
+name: Actualizar ofertas PS5
+
+on:
+  schedule:
+    - cron: "43 17 * * *"   # 11:43 a.m. hora de Nicaragua, todos los días
+  workflow_dispatch:         # botón "Run workflow" para probar a mano
+  push:
+    branches: [main]
+    paths-ignore: [data.json]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency: actualizar
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Descargar ofertas
+        if: github.event_name != 'push'
+        env:
+          NTFY_TOPIC: ${{ vars.NTFY_TOPIC || 'ofertas-ps5-ni-5fca157a' }}
+          APP_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+        run: |
+          cp data.json prev.json
+          python3 updater.py prev.json data.json
+          rm prev.json
+      - name: Guardar datos en el repositorio
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "ofertas-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data.json
+          git diff --cached --quiet || git commit -m "Ofertas del $(TZ=America/Managua date +%F)"
+          git push
+      - name: Preparar sitio
+        run: |
+          mkdir _site
+          cp index.html data.json manifest.webmanifest sw.js *.png _site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4

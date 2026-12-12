@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b45c7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ofertas PS5">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Ofertas PS5 Nicaragua</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#0b1020);--card:light-dark(#fff,#151c33);--ink:light-dark(#0d1326,#eef1fa);--mute:light-dark(#5a6380,#9aa3c0);--line:light-dark(#dde2ee,#263055);--blue:#0b45c7;--blue2:light-dark(#0b45c7,#6f9bff);--hot:#ff3d6e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--blue);color:#fff;padding:calc(28px + env(safe-area-inset-top)) 0 30px}
+.wrap{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.05;margin:0 0 6px;font-weight:800}
+.sub{margin:0;opacity:.85}
+.kpis{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:24px}
+.kpi b{display:block;font-size:clamp(30px,5vw,44px);line-height:1;font-weight:800}
+.kpi span{font-size:14px;opacity:.85}
+.kpi.hot b{color:#ffd1dd}
+h2{font-size:24px;margin:32px 0 12px;font-weight:800}
+.newstrip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,1fr);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.newstrip .card{scroll-snap-align:start}
+.empty{color:var(--mute);padding:14px 0}
+.newstrip:has(.empty){display:block}
+.controls{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:10px;position:sticky;top:0;z-index:2;background:var(--bg);padding:12px 0}
+@media(max-width:700px){.controls{grid-template-columns:minmax(0,1fr) minmax(0,1fr);position:static}.controls input{grid-column:1/-1}}
+input,select{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--blue2);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;transition:border-color .15s}
+.body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cover{aspect-ratio:1;width:100%;object-fit:cover;background:var(--line);display:block}
+.grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))!important}
+.newstrip{grid-auto-columns:minmax(170px,200px)!important}
+.install{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:20px;font-size:15px}
+.card:hover{border-color:var(--blue2)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.off{background:var(--hot);color:#fff;font-weight:800;border-radius:8px;padding:2px 8px;font-size:15px}
+.tag{font-size:13px;color:var(--mute)}
+.new{font-size:13px;font-weight:600;color:var(--blue2)}
+.name{font-weight:600;line-height:1.3;flex:1}
+.price{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.price b{font-size:20px;font-weight:800}
+.price s{color:var(--mute);font-size:14px}
+.count{color:var(--mute);font-size:14px;margin:4px 0 12px}
+button{font:inherit;font-weight:600;min-height:44px;padding:10px 22px;border-radius:10px;border:0;background:var(--blue);color:#fff;cursor:pointer;display:block;margin:20px auto 0}
+footer{color:var(--mute);font-size:13px;padding:36px 0 calc(40px + env(safe-area-inset-bottom))}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1 id="headline">Ofertas de juegos PS5</h1>
+<p class="sub" id="sub">PlayStation Store Nicaragua · precios en córdobas · cargando…</p>
+<div class="kpis" id="kpis"></div>
+</div></header>
+<main class="wrap">
+<div id="install" class="install" hidden>Para instalarla en tu iPhone: toca el botón Compartir de Safari y luego <b>Agregar a pantalla de inicio</b>.</div>
+<h2>Nuevas desde la última revisión</h2>
+<div id="newlist" class="newstrip"></div>
+<h2>Todas las ofertas PS5</h2>
+<div class="controls">
+<input id="q" type="search" placeholder="Buscar juego…" aria-label="Buscar juego">
+<select id="kind" aria-label="Tipo"><option value="">Todos los tipos</option><option>Juego completo</option><option>Paquete de juego</option><option>Edición premium</option></select>
+<select id="min" aria-label="Descuento mínimo"><option value="0">Cualquier descuento</option><option value="30">30% o más</option><option value="50">50% o más</option><option value="70">70% o más</option><option value="85">85% o más</option></select>
+<select id="sort" aria-label="Ordenar"><option value="off">Mayor descuento</option><option value="new">Nuevas primero</option><option value="cheap">Más baratas</option><option value="exp">Más caras</option><option value="name">Nombre A–Z</option></select>
+</div>
+<p class="count" id="count"></p>
+<div class="grid" id="grid"></div>
+<button id="more" hidden>Ver más</button>
+</main>
+<footer class="wrap">App no oficial, no afiliada a Sony ni a PlayStation. Datos tomados de la tienda pública de PlayStation Nicaragua una vez al día; los precios pueden cambiar. Solo descuentos para todos (sin los exclusivos de PS Plus). Toca un juego para abrirlo en la tienda.</footer>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const fmtDate=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('es-NI',{weekday:'long',day:'numeric',month:'long'})};
+let all=[],shown=60,data;
+const img=u=>u?`<img class="cover" loading="lazy" alt="" src="${esc(u)}?w=320&thumb=true">`:'<div class="cover"></div>';
+const card=(d,isNew)=>`<a class="card" href="https://store.playstation.com/es-ni/product/${encodeURIComponent(d.id)}" target="_blank" rel="noopener">${img(d.img)}<div class="body">
+<div class="top"><span class="off">-${esc(d.off)}%</span><span class="tag">${esc(d.kind)}</span></div>
+<div class="name">${esc(d.name)}</div>
+<div class="price"><b>${esc(d.sale)}</b><s>${esc(d.base)}</s></div>
+${isNew?'<span class="new">Nueva</span>':''}</div></a>`;
+const isNew=d=>!data.firstRun&&d.since===data.updated;
+function render(){
+  const q=$('q').value.trim().toLowerCase(),k=$('kind').value,min=+$('min').value,s=$('sort').value;
+  let l=all.filter(d=>(!q||d.name.toLowerCase().includes(q))&&(!k||d.kind===k)&&d.off>=min);
+  const cmp={off:(a,b)=>b.off-a.off,new:(a,b)=>(b.since>a.since)-(b.since<a.since)||b.off-a.off,cheap:(a,b)=>a.saleN-b.saleN,exp:(a,b)=>b.saleN-a.saleN,name:(a,b)=>a.name.localeCompare(b.name,'es')}[s];
+  l.sort(cmp);
+  $('count').textContent=`${l.length.toLocaleString('es-NI')} ofertas`;
+  $('grid').innerHTML=l.slice(0,shown).map(d=>card(d,isNew(d))).join('');
+  $('more').hidden=l.length<=shown;
+  try{localStorage.setItem('ps5f',JSON.stringify({q:$('q').value,k,min,s}))}catch(e){}
+}
+function init(){
+  all=data.deals;
+  const nw=all.filter(isNew).sort((a,b)=>b.off-a.off);
+  const max=all.reduce((m,d)=>d.off>m.off?d:m,all[0]);
+  $('headline').textContent=data.firstRun?`${all.length.toLocaleString('es-NI')} juegos de PS5 en oferta`:nw.length?`${nw.length} ofertas nuevas de PS5 hoy`:'Sin ofertas nuevas de PS5 hoy';
+  $('sub').textContent=`PlayStation Store Nicaragua · precios en córdobas · actualizado el ${fmtDate(data.updated)}`;
+  $('kpis').innerHTML=[[all.length.toLocaleString('es-NI'),'juegos en oferta'],[data.firstRun?'—':nw.length,'nuevas hoy','hot'],[`-${max.off}%`,'mayor descuento'],[all.filter(d=>d.off>=70).length.toLocaleString('es-NI'),'con 70% o más']].map(([v,t,c])=>`<div class="kpi ${c||''}"><b>${esc(v)}</b><span>${esc(t)}</span></div>`).join('');
+  $('newlist').innerHTML=nw.length?nw.map(d=>card(d,true)).join(''):`<p class="empty">${data.firstRun?'Primera revisión: a partir de mañana aquí verás solo las ofertas que aparezcan de nuevo.':'Hoy no apareció ninguna oferta nueva.'}</p>`;
+  try{const f=JSON.parse(localStorage.getItem('ps5f')||'null');if(f){$('q').value=f.q||'';$('kind').value=f.k||'';$('min').value=String(f.min||0);$('sort').value=f.s||'off'}}catch(e){}
+  render();
+}
+['q','kind','min','sort'].forEach(id=>$(id).addEventListener('input',()=>{shown=60;render()}));
+$('more').addEventListener('click',()=>{shown+=60;render()});
+if(/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone)$('install').hidden=false;
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{data=j;init()}).catch(()=>{$('sub').textContent='No se pudieron cargar las ofertas.'});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estudio bancario Nicaragua</title>
+<meta name="claude:search" content="Estudio de mercado que compara lo que publican seis bancos de Nicaragua: préstamo de vehículo, hipotecario, CDP, cuentas y promociones. Se filtra por banco y segmento, se simulan cuotas y rendimientos y se compara una oferta propia. Página azul con paneles blancos, barras y tablas; comparador bancario, benchmark de tasas.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#070f26);--ink:light-dark(#0b1f4b,#eef2ff);--mut:light-dark(#4a5878,#b3bfde);--line:light-dark(#ccd4e6,#2b3a66);--soft:light-dark(#edf1fa,#101c40);--bar:light-dark(#5b77b8,#7f9be0);--hot:light-dark(#d10e55,#ff5c97);--band:#0b1f4b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4.6vw,48px);max-width:21em}h2{font-size:clamp(26px,3.4vw,34px)}h3{font-size:19px}
+p{margin:0;max-width:70ch}a{color:inherit;text-underline-offset:3px}
+.w{max-width:1240px;margin:auto;padding-inline:16px}
+header{background:var(--band);color:#fff;padding:28px 0 32px}header p{color:#d5def5;margin-top:12px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.trio section{background:var(--bg);color:var(--ink);padding:18px;border-radius:4px}.trio small{display:block;margin:4px 0 12px}
+small,.mut{color:var(--mut);font-size:14px}
+.b{display:grid;grid-template-columns:68px minmax(0,1fr) 78px;gap:8px;align-items:center;height:32px;font-size:15px}
+.b i{display:block;height:18px;background:var(--bar);border-radius:0 3px 3px 0}.b b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.b.top i{background:var(--hot)}.b.top b{color:var(--hot)}.b em{font-style:normal;color:var(--mut);grid-column:2/4;font-size:14px}
+nav{border-bottom:1px solid var(--line);background:var(--bg)}nav .w{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;padding:14px 12px;text-decoration:none;font-weight:600;border-bottom:3px solid transparent}nav a[aria-current]{border-color:var(--hot);color:var(--hot)}
+main{padding-block:32px 56px}.v{display:none}.v.on{display:grid;gap:22px}
+.f{display:flex;flex-wrap:wrap;gap:12px;align-items:end}label{display:grid;gap:4px;font-size:14px;font-weight:600}
+input,select,button{font:16px "Red Hat Text",system-ui,sans-serif;height:44px;padding:0 12px;border:1px solid var(--mut);border-radius:4px;background:var(--bg);color:var(--ink)}
+input{width:140px}button{background:var(--band);color:#fff;border-color:var(--band);font-weight:600;cursor:pointer}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:start;font-size:14px;color:var(--mut);border-bottom:2px solid var(--ink);padding:8px 10px 8px 0;vertical-align:bottom}
+td{padding:11px 10px 11px 0;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}td small{display:block;max-width:44ch}
+.r{font-weight:600;font-size:17px}.best{color:var(--hot)}.old{color:var(--hot);font-weight:600;font-size:14px}
+.sim{background:var(--soft);padding:20px;border-radius:4px;display:grid;gap:16px}
+ul{margin:0;padding-left:20px;display:grid;gap:8px;max-width:80ch}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.scroll{overflow-x:auto}.scroll th,.scroll td{white-space:nowrap}
+@media(max-width:820px){.trio,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:14px}label{flex:1 1 130px}input,select{width:100%}.scroll .name{position:sticky;inset-inline-start:0;width:30vw;background:var(--bg);white-space:normal}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 8.5em}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;color:var(--mut)}}
+</style></head><body>
+<header><div class="w"><h1>BAC publica la tasa más baja para auto nuevo; LAFISE paga más por un CDP a un año</h1>
+<p>Lo que seis bancos de Nicaragua publican en sus webs, consultadas el 24 de diciembre de 2026. No incluye Banco Atlántida.</p>
+<div class="trio" id="trio"></div></div></header>
+<nav aria-label="Segmentos"><div class="w" id="nav"><a href="#vehiculo">Vehículo</a><a href="#hipotecario">Hipotecario</a><a href="#cdp">CDP</a><a href="#cuentas">Cuentas</a><a href="#novedades">Novedades</a><a href="#hallazgos">Hallazgos</a><a href="#fuentes">Fuentes</a></div></nav>
+<main class="w">
+
+<div class="v" id="p-vehiculo"><h2>Préstamo de vehículo</h2>
+<div class="f"><label>Banco<select id="vb"><option value="">Todos</option></select></label><label>Segmento<select id="vs"><option value="">Todos</option><option>Nuevo</option><option>Seminuevo</option><option>Usado</option></select></label><label>Ordenar por<select id="vo"><option value="rate">Menor tasa</option><option value="com">Menor comisión</option><option value="plazo">Mayor plazo</option><option value="prima">Menor prima</option></select></label><button id="vc" type="button">Copiar tabla para Excel</button></div>
+<div id="vt"></div>
+<section class="sim"><h3>Simulá la cuota de un auto nuevo</h3><div class="f"><label>Precio (US$)<input id="vp" type="number" min="1000" value="25000"></label><label>Prima (%)<input id="vpr" type="number" min="0" max="90" value="20"></label><label>Plazo (meses)<input id="vm" type="number" min="6" max="120" value="72"></label><label>Tu tasa (%)<input id="vtr" type="number" step="0.01" placeholder="opcional"></label><label>Tu comisión (%)<input id="vtc" type="number" step="0.01" placeholder="opcional"></label></div><div id="vr"></div></section></div>
+
+<div class="v" id="p-hipotecario"><h2>Préstamo hipotecario</h2>
+<div class="f"><label>Banco<select id="hb"><option value="">Todos</option></select></label><label>Segmento<select id="hs"><option value="">Todos</option><option>Vivienda nueva</option><option>Vivienda usada</option><option>Interés social</option><option>Construcción o mejora</option><option>Terreno</option></select></label><label>Ordenar por<select id="ho"><option value="rate">Menor tasa</option><option value="com">Menor comisión</option><option value="plazo">Mayor plazo</option><option value="prima">Menor prima</option></select></label><button id="hc" type="button">Copiar tabla para Excel</button></div>
+<div id="ht"></div>
+<section class="sim"><h3>Simulá la cuota de una vivienda nueva</h3><div class="f"><label>Precio (US$)<input id="hp" type="number" min="5000" value="80000"></label><label>Prima (%)<input id="hpr" type="number" min="0" max="90" value="20"></label><label>Plazo (meses)<input id="hm" type="number" min="12" max="360" value="180"></label><label>Tu tasa (%)<input id="htr" type="number" step="0.01" placeholder="opcional"></label><label>Tu comisión (%)<input id="htc" type="number" step="0.01" placeholder="opcional"></label></div><div id="hr"></div></section></div>
+
+<div class="v" id="p-cdp"><h2>Certificados de depósito a plazo (CDP)</h2>
+<div class="f"><label>Moneda<select id="cm"><option value="USD">Dólares</option><option value="COR">Córdobas</option></select></label><label>Monto a invertir<input id="ca" type="number" min="0" value="10000"></label><label>Plazo<select id="cp"><option value="1">1 mes</option><option value="2">2 meses</option><option value="3">3 meses</option><option value="6">6 meses</option><option value="9">9 meses</option><option value="12" selected>12 meses</option><option value="18">18 meses</option><option value="24">24 meses</option></select></label></div>
+<div id="cr"></div><h3 id="ch"></h3><div class="scroll" id="ct"></div>
+<p class="mut">Tasa anual con pago de intereses al vencimiento. El guion indica que el banco no publica ese plazo. El interés neto descuenta el 15% de IR sobre rentas de capital. BAC solo tiene tabla reciente en dólares.</p></div>
+
+<div class="v" id="p-cuentas"><h2>Cuentas de ahorro para personas</h2>
+<div class="f"><label>Banco<select id="ab"><option value="">Todos</option></select></label><button id="ac" type="button">Copiar tabla para Excel</button></div><div id="at"></div></div>
+
+<div class="v" id="p-novedades"><h2>Novedades y promociones vigentes</h2><div id="nt"></div>
+<p>No encontré en estas webs una feria o rebaja temporal de tasa para auto, vivienda o CDP. Casi todas las promociones de diciembre son descuentos con tarjeta. Las promociones de BAC y LAFISE no se pudieron leer, y de Ficohsa solo se revisaron los títulos de sus reglamentos.</p></div>
+
+<div class="v" id="p-hallazgos"><h2>Qué dice el mercado</h2><div class="two">
+<section><h3>Crédito</h3><ul><li>En auto nuevo, las tasas de entrada publicadas van de 9.75% a 10.50%. La diferencia real está en la comisión: BAC cobra 0.5% y BDF y Ficohsa 1%.</li><li>BAC y Ficohsa ofrecen el plazo más largo para auto nuevo, 96 meses. Avanz llega a 72.</li><li>Una prima de 10% es lo habitual en auto nuevo. Avanz pide 20%.</li><li>En vivienda, BDF ofrece el plazo más largo, 30 años. BAC llega a 25, Banpro y Ficohsa a 20 y Avanz a 15.</li><li>Ficohsa combina la comisión hipotecaria más baja, 0.50%, con 0.50% de gastos legales en vivienda nueva.</li></ul></section>
+<section><h3>Captación</h3><ul><li>En dólares a 12 meses, LAFISE paga 5.00% desde US$1,000. Ficohsa la iguala solo desde US$50,000.</li><li>LAFISE también lidera a 24 meses con 5.75% en ambas monedas.</li><li>Las cuentas de ahorro básicas pagan entre 0.35% y 1%. Avanz Ahorro Naranja paga 3%, con saldo mínimo de US$1,000.</li><li>LAFISE no publica sus tasas de auto ni de vivienda, y Banpro solo publica topes. Para un estudio completo, conviene pedir una cotización a ambos.</li></ul></section></div></div>
+
+<div class="v" id="p-fuentes"><h2>Fuentes y límites</h2><ul><li>Son condiciones publicadas, no ofertas aprobadas. El banco fija la tasa final según tu perfil.</li><li>«Desde» es la tasa mínima publicada y «hasta» es el tope. No son directamente comparables.</li><li>«Dato antiguo» marca documentos que siguen en la web oficial, pero son de 2025 o antes.</li><li>BAC publica dos tablas del 16 de noviembre de 2026 que no coinciden en autos seminuevos y usados. Aquí se usa la de condiciones.</li><li>Los datos de cuentas y CDP de BAC se leyeron a través de un buscador, porque su página no respondió.</li><li>Esta página es una foto del 24 de diciembre de 2026 y no se actualiza sola.</li></ul><div id="ft"></div></div>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),B=['BAC','LAFISE','Banpro','Ficohsa','BDF','Avanz'];
+const S={
+bv:['BAC','Condiciones de auto','16 nov 2026','https://www.baccredomatic.com/sites/default/files/2026-11/NI_Tabla_de_Condiciones_y_Costo_16_de_noviembre_2026.pdf'],
+bg:['BAC','Comisiones y gastos de auto','16 nov 2026','https://www.baccredomatic.com/sites/default/files/2026-11/NI_Tabla_%20de_Comisiones-y-Gastos-16-noviembre-2026.pdf'],
+bh:['BAC','Condiciones de hipoteca','31 ene 2025','https://www.baccredomatic.com/sites/default/files/2025-02/NI_Condiciones_de_Financiamiento_Hipoteca_31_enero_2025.pdf',1],
+bc:['BAC','Tasas de depósito a plazo (vía buscador)','7 oct 2026','https://www.baccredomatic.com/es-ni/personas/landing/tasas-de-depositos-plazo-fijo'],
+ba:['BAC','Cuentas (vía buscador)','Sin fecha','https://www.baccredomatic.com/es-ni/personas/cuentas'],
+lv:['LAFISE','Préstamo de auto','Web, 24 dic 2026','https://www.lafise.com/blb/banca-personal/prestamos/prestamos-auto/'],
+lh:['LAFISE','Préstamo hipotecario','Web, 24 dic 2026','https://www.lafise.com/blb/banca-personal/prestamos/prestamo-hipotecario/'],
+lt:['LAFISE','Tarifas y mínimos','Oct 2026','https://www.lafise.com/blb/web-resources/docs/tarifarios/TarifarioServiciosBancarios.pdf'],
+pt:['Banpro','Tarifario general','14 nov 2026','https://www.banprogrupopromerica.com.ni/banca-de-personas/tarifarios/'],
+pv:['Banpro','Credi-Auto','Web, 24 dic 2026','https://www.banprogrupopromerica.com.ni/banca-de-personas/creditos/credi-auto/'],
+ph:['Banpro','Crédito hipotecario','Web, 24 dic 2026','https://www.banprogrupopromerica.com.ni/banca-de-personas/creditos/credito-hipotecario/'],
+pp:['Banpro','Promociones','Web, 24 dic 2026','https://www.banprogrupopromerica.com.ni/banca-de-personas/promociones/'],
+fv:['Ficohsa','Tarifario de auto','Nov 2026','https://www.ficohsa.ni/content/dam/grupo-ficohsa-site/nicaragua/centro-de-ayuda/tarifario-e-informacion-regulatoria/tarifas-de-productos-bancarios/2026/Tarifario%20Auto%20Ficohsa.pdf'],
+fh:['Ficohsa','Tarifario de hipoteca','Nov 2026','https://www.ficohsa.ni/content/dam/grupo-ficohsa-site/nicaragua/centro-de-ayuda/tarifario-e-informacion-regulatoria/tarifas-de-productos-bancarios/2026/Tarifario%20Hipoteca.pdf'],
+fc:['Ficohsa','Tasas de CDP','Archivo de abr 2025','https://www.ficohsa.ni/content/dam/grupo-ficohsa-site/nicaragua/centro-de-ayuda/tarifario-e-informacion-regulatoria/tarifas-de-productos-bancarios/tasas-interes-certificados-depositos.pdf',1],
+fd:['Ficohsa','Tarifario de depósitos','Ago 2026','https://www.ficohsa.ni/content/dam/grupo-ficohsa-site/nicaragua/productos-de-deposito/Tarifario%20para%20P%C3%A1gina%20Web%20-%20Agosto%202026.pdf'],
+dv:['BDF','Costos de vehículo','Archivo de feb 2026','https://www.bdfnet.com/personas/prestamos/vehiculos/documentos/TablaCostoVehiculo.pdf'],
+dh:['BDF','Costos de vivienda','Archivo de abr 2024','https://www.bdfnet.com/personas/prestamos/vivienda/documentos/TablaCostoVivienda-GC.PDF',1],
+dc:['BDF','Tasas de CDP','1 sep 2026','https://www.bdfnet.com/documentos/tasasinteres-cdp.pdf'],
+da:['BDF','Cuentas de ahorro','Web, 24 dic 2026','https://www.bdfnet.com/personas/default.aspx'],
+dt:['BDF','Comisiones de cuentas','1 oct 2023','https://www.bdfnet.com/personas/cuentas/cuentasAhorro/documentos/Tarifario-CAPersonas.pdf',1],
+dp:['BDF','Promociones','Web, 24 dic 2026','https://www.bdfnet.com/promociones/default.aspx'],
+at:['Avanz','Tarifario de créditos','1 dic 2026','https://www.avanzbanc.com/Documents/Personas/Creditos/TusMetas/TARIFARIO_DE_CREDITOS_PARTICULARES.pdf'],
+ap:['Avanz','Mínimos y condiciones de depósitos','23 nov 2026','https://www.avanzbanc.com/Documents/Tarjetas/Documentos/Tabla%20de%20Minimos%20y%20Condiciones.pdf'],
+ao:['Avanz','Promociones','Web, 24 dic 2026','https://www.avanzbanc.com/Pages/CanalesAtencion/Promociones.aspx']};
+// banco, segmento, detalle, tasa, texto tasa, comisión, texto, legales, texto, plazo meses, prima %, nota, fuente
+const mk=a=>a.map(([b,seg,det,rate,rt,com,ct,leg,lt,plazo,prima,note,src])=>({b,seg,det,rate,rt,com,ct,leg,lt,plazo,prima,note,src}));
+const V=mk([
+['BAC','Nuevo','Marcas en general',9.75,'9.75%',.5,'0.50%',0,'',96,10,'Tasa variable. Inscripción vehicular US$50.','bv'],
+['BAC','Nuevo','Marcas chinas',9.75,'9.75%',.5,'0.50%',0,'',84,15,'VGV, SWM y Dongfeng: 10.75%, 60 meses y prima de 30%.','bv'],
+['BAC','Nuevo','Híbridos',9.5,'9.50%',.5,'0.50%',0,'',null,null,'La tabla no detalla plazo ni prima de este plan.','bg'],
+['BAC','Seminuevo','Años 2025 y 2026',10.25,'10.25%',1,'1.00%',0,'',84,20,'La tabla de gastos indica 9.75%.','bv'],
+['BAC','Seminuevo','Año 2024',10.25,'10.25%',1,'1.00%',0,'',72,20,'La tabla de gastos indica 10.50%.','bv'],
+['BAC','Usado','Años 2021 a 2023',11,'11.00%',1.5,'1.50%',0,'',60,20,'La tabla de gastos indica 10.50%.','bv'],
+['BAC','Usado','Año 2020',11.5,'11.50%',1.5,'1.50%',0,'',48,20,'La tabla de gastos indica 10.50%.','bv'],
+['LAFISE','Nuevo','Todas las marcas',null,'No publica',null,'No publica',0,'',84,10,'Sin penalización por pago anticipado. El simulador del sitio ofrece hasta 72 meses.','lv'],
+['LAFISE','Usado','Hasta 5 años de antigüedad',null,'No publica',null,'No publica',0,'',null,null,'Financia usados de hasta 60 meses desde su fabricación.','lv'],
+['Banpro','Nuevo','Credi-Auto, tope general',15,'Hasta 15.00%',.5,'Hasta 0.50%',2,'Hasta 2.00%',84,10,'Solo publica el tope. La tasa final se negocia.','pt'],
+['Ficohsa','Nuevo','Auto Ficohsa',10.5,'10.50%',1,'1.00%',0,'',96,10,'Tasa variable. Inscripción vehicular US$50.','fv'],
+['Ficohsa','Seminuevo','Auto Ficohsa',12,'12.00%',2,'2.00%',0,'',72,20,'Inscripción vehicular US$50.','fv'],
+['BDF','Nuevo','Marcas en general',10.25,'Desde 10.25%',1,'1.00%',0,'',84,10,'Financiamiento hasta 90%.','dv'],
+['BDF','Nuevo','Marcas chinas',10.25,'Desde 10.25%',1,'1.00%',0,'',72,10,'Financiamiento hasta 90%.','dv'],
+['BDF','Usado','Años 2021 a 2026',10.99,'Desde 10.99%',1.5,'1.50%',0,'',72,20,'Plazo de 48 a 72 meses según el año. Honorarios de inscripción US$100 a US$150.','dv'],
+['Avanz','Nuevo','Hasta 1 año de antigüedad',10.5,'10.50% a 16.00%',.5,'0.50%',3,'Hasta 3.00%',72,20,'Gestoría de circulación US$120.','at'],
+['Avanz','Seminuevo','Hasta 2 años de antigüedad',12,'12.00% a 16.00%',.5,'0.50%',3,'Hasta 3.00%',60,20,'La prima puede ser mayor en algunos casos.','at'],
+['Avanz','Usado','Hasta 7 años de antigüedad',16,'16.00%',.5,'0.50%',3,'Hasta 3.00%',48,30,'El plazo varía según el año.','at']]);
+const H=mk([
+['BAC','Vivienda nueva','Desde US$30,000',9,'9.00% variable',1.5,'1.50%',0,'Incluidos en la comisión',300,20,'Máximo US$500,000. Gestoría registral US$50.','bh'],
+['BAC','Vivienda usada','Desde US$30,000',9,'9.00% variable',1.5,'1.50%',0,'Incluidos en la comisión',300,20,'Máximo US$500,000.','bh'],
+['BAC','Terreno','Desde US$35,000',9,'9.00% variable',1.5,'1.50%',0,'Incluidos en la comisión',84,20,'Máximo US$100,000.','bh'],
+['LAFISE','Vivienda nueva','Compra, construcción o mejora',null,'No publica',1,'1.00%',.5,'0.50%',null,20,'Gasto documental US$75. Ingreso mínimo US$800. Sin penalización por pago anticipado.','lh'],
+['Banpro','Vivienda nueva','Tope general',12,'Hasta 12.00%',1,'Hasta 1.00%',2,'Hasta 2.00%',240,10,'Solo publica el tope. Su web también dice que financia hasta 99%, lo que no cuadra con la prima de 10%.','pt'],
+['Ficohsa','Vivienda nueva','Casa Ficohsa',10,'10.00% variable',.5,'0.50%',.5,'0.50%',240,10,'Avalúo desde US$150 más IVA.','fh'],
+['Ficohsa','Vivienda usada','Casa Ficohsa',10,'10.00% variable',1.5,'1.50%',.5,'0.50%',240,10,'','fh'],
+['Ficohsa','Construcción o mejora','Casa Ficohsa',10,'10.00% variable',1.5,'1.50%',.5,'0.50%',240,10,'','fh'],
+['Ficohsa','Terreno','Casa Ficohsa',10.5,'10.50% variable',1.5,'1.50%',.5,'0.50%',240,20,'Su página web indica condiciones más estrictas: 70% de financiamiento y 10 años.','fh'],
+['Ficohsa','Interés social','Vivienda con subsidio',7.13,'7.13%',.5,'0.50%',.5,'0.50%',240,10,'Tasa por los primeros 10 años y luego variable.','fh'],
+['BDF','Vivienda nueva','En urbanizadora',9,'Desde 9.00%',3,'1.00% a 3.00%',1,'1.00%',360,10,'Avalúo US$100. Su sección de ayuda menciona 2.5% de comisión y 3% por pago anticipado.','dh'],
+['BDF','Vivienda usada','Según avalúo',9,'Desde 9.00%',3,'1.00% a 3.00%',1,'1.00%',300,15,'','dh'],
+['BDF','Construcción o mejora','Construcción',9,'Desde 9.00%',3,'1.00% a 3.00%',1,'1.00%',360,15,'Remodelación: hasta 120 meses y 100% del presupuesto.','dh'],
+['BDF','Terreno','Según avalúo',10,'Desde 10.00%',3,'1.00% a 3.00%',1,'1.00%',120,20,'','dh'],
+['BDF','Interés social','Vivienda con subsidio',6.13,'6.13% a 7.13%',3,'1.00% a 3.00%',1,'1.00%',360,10,'Precio hasta US$40,000 unifamiliar o US$50,000 multifamiliar.','dh'],
+['Avanz','Vivienda nueva','Compra de vivienda',10,'10.00%',2,'2.00%',3,'Hasta 3.00%',180,20,'Financia hasta 80%.','at'],
+['Avanz','Construcción o mejora','Construcción',10,'10.00%',2,'2.00%',3,'Hasta 3.00%',180,20,'Ampliación o remodelación: 11.00% y 120 meses.','at'],
+['Avanz','Terreno','Compra de terreno',11,'11.00%',2,'2.00%',3,'Hasta 3.00%',120,20,'','at']]);
+const M=[1,2,3,6,9,12,18,24];
+// banco, moneda, monto desde, tasas por plazo M, fuente
+const C=[
+['BAC','USD',1000,[1.5,,2.25,3.75,4,4.5],'bc'],
+['LAFISE','USD',1000,[,3,3.25,4.25,4.5,5,5.25,5.75],'lt'],['LAFISE','COR',20000,[,3,3.5,4.5,4.75,5.25,5.5,5.75],'lt'],
+['Ficohsa','USD',1000,[1.25,2,2.25,3.5,4,4.5,,5],'fc'],['Ficohsa','USD',25000,[1.25,2.75,3,3.5,4.25,4.5,,5],'fc'],['Ficohsa','USD',50000,[1.75,3,3.25,4.25,4.5,5,,5.25],'fc'],['Ficohsa','USD',100000,[2,3,3.25,4.25,4.5,5,,5.25],'fc'],
+['Ficohsa','COR',25000,[1.25,2,2.25,3.5,4,4.5,,5],'fc'],['Ficohsa','COR',500000,[1.25,2.75,3,3.5,4.25,4.5,,5],'fc'],['Ficohsa','COR',1000000,[1.75,3,3.25,4.25,4.5,5,,5.25],'fc'],['Ficohsa','COR',2000000,[2,3,3.25,4.25,4.5,5,,5.25],'fc'],
+['BDF','USD',1000,[.5,,2.25,3.75,,4.5,4.5,4.5],'dc'],['BDF','COR',20000,[.25,,2,3.5,,4.25,4.25,4.25],'dc'],
+['Avanz','USD',500,[.75,,1.5,2.5,3,4,4,4],'ap'],['Avanz','COR',15000,[.75,,1.5,2.5,3,4,4,4],'ap']];
+// banco, cuenta, tasa C$, tasa US$, mínimo, cargo por saldo bajo, nota, fuente
+const A=[
+['BAC','Cuenta digital','1.00%','0.75%','C$2,500 / US$200 para ganar interés','C$350 / US$10','','ba'],
+['BAC','Cuenta BAC Ahorro','1.00%','0.75%','Saldo máximo US$1,500','C$100 / US$3','','ba'],
+['LAFISE','Ahorro Regular','0.75%','0.50%','C$1,000 / US$50','C$150 / US$5','','lt'],
+['LAFISE','100% Digital','0.50%','0.50%','Sin mínimo','Sin cargo','Gana interés desde C$8,750 / US$250. Saldo máximo C$100,000 / US$1,500.','lt'],
+['LAFISE','Ahorro Amigo','0.50%','0.50%','C$50 / US$1','C$15 / US$1','Depósitos hasta US$3,999.99 al mes.','lt'],
+['LAFISE','Ahorro Programado','1.00% a 3.40%','0.75% a 3.15%','C$150 / US$10','No aplica','Plazo de 3 a 48 meses. Penaliza el retiro anticipado.','lt'],
+['Banpro','Ahorro Ordinario','0.75%','0.50%','C$1,000 / US$100','C$375 / US$15','','pt'],
+['Banpro','Ahorro Fácil / Inicia','0.75%','0.50%','Sin saldo mínimo indicado','No aplica','','pt'],
+['Banpro','Ahorro Premia','1.25% a 2.00%','1.25% a 2.00%','C$2,500 / US$250','C$250 / US$20','Tasa máxima desde C$180,000 / US$18,000.','pt'],
+['Banpro','Chiqui Ahorro','0.50% a 1.50%','0.50% a 1.50%','C$500 / US$25','No aplica','','pt'],
+['Banpro','Plan Ahorro Meta','1.65% a 4.25%','1.65% a 4.25%','C$500 / US$20','No aplica','Plazo de 1 a 120 meses. Retiro anticipado: 4% del monto.','pt'],
+['Ficohsa','Ahorro Normal','No encontrada','No encontrada','C$5,000 / US$200','C$350 / US$10','','fd'],
+['Ficohsa','Ahorro Virtual','No encontrada','No encontrada','Sin mínimo','Sin cargo','Saldo máximo C$100,000 / US$1,500.','fd'],
+['Ficohsa','Joven Gana+','No encontrada','No encontrada','C$300 / US$10','C$350 / US$10','','fd'],
+['Ficohsa','Ahorro Más','No encontrada','No encontrada','C$5,000 / US$250','C$350 / US$10','La tasa sube cada mes si crece el saldo.','fd'],
+['BDF','Cuenta Online','0.55%','0.35%','C$300 / US$10','C$150 / US$5','Apertura desde el celular.','da'],
+['BDF','Cuenta Value','0.75%','0.50%','C$1,000 / US$50','C$525 / US$15','','da'],
+['BDF','Cuenta Premium','1.15% a 1.25%','0.85% a 0.95%','C$4,000 / US$200','C$525 / US$15','Retiros ilimitados en caja.','da'],
+['BDF','Cuenta Suprema','1.25% a 5.00%','1.25% a 5.00%','C$4,000 / US$200','C$525 / US$15','Tasa según plazo: 5.00% a 730 días. Permite retirar hasta 50%.','da'],
+['Avanz','MiAhorro','0.50%','0.50%','Sin mínimo','No aplica','Saldo máximo C$100,000 / US$1,500.','ap'],
+['Avanz','Ahorro Tradicional','1.00%','0.75%','C$3,500 / US$150','C$350 / US$10','','ap'],
+['Avanz','Ahorro Naranja','3.00%','3.00%','C$30,000 / US$1,000','C$700 / US$20','Cierre anticipado antes de 6 meses: C$700 / US$20.','ap'],
+['Avanz','Plan ProAhorro','1.50% a 5.00%','1.50% a 5.00%','C$500 / US$25','C$120 / US$5','Tasa base más adicional, con depósitos mensuales de C$1,000 / US$25. Máximo a 72 meses.','ap']];
+const N=[
+['Banpro','Navidad','Rifa de una casa y tres vehículos Toyota entre compras con tarjeta.','2 oct 2026 al 15 ene 2027','pp'],
+['Banpro','Remesas','Duplica remesas hasta US$250, por sorteo. Sorteos el 15 de enero y el 16 de febrero.','1 dic 2026 al 31 ene 2027','pp'],
+['Banpro','Tarjeta de crédito','0% de comisión por retiro de efectivo.','29 al 31 dic 2026','pp'],
+['BDF','Cuenta de la Fortuna','Rifas entre quienes tienen la cuenta. Apertura desde C$2,000 / US$100.','Hasta 31 dic 2026','dp'],
+['BDF','Tarjetas','40% en restaurantes, con reembolso máximo de C$400.','31 dic 2026','dp'],
+['Avanz','Tarjeta de crédito','1% de comisión por retiro digital en córdobas.','23 al 26 dic 2026','ao'],
+['Avanz','Tarjetas','25% en bares y restaurantes.','26 y 27 dic 2026','ao'],
+['LAFISE','Cuenta digital','Apertura desde la app sin saldo mínimo ni cargo por saldo bajo.','Producto permanente','lt']];
+const src=k=>`<a href="${S[k][3]}">${S[k][2]}</a>${S[k][4]?'<br><span class="old">Dato antiguo</span>':''}`;
+const table=(h,rows)=>{h=h.map(x=>x);return `<table class="stack"><thead><tr>${h.map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td data-l="${h[i]}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`};
+const money=(n,m='US$')=>m+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+for(const s of['vb','hb','ab'])$(s).insertAdjacentHTML('beforeend',B.map(b=>`<option>${b}</option>`).join(''));
+const LH=['Banco','Segmento','Tasa anual','Comisión de desembolso','Gastos legales','Plazo máximo','Prima mínima','Vigencia y fuente'];
+const pick=(D,p)=>{const o=$(p+'o').value,big=o==='plazo';return D.filter(r=>(!$(p+'b').value||r.b===$(p+'b').value)&&(!$(p+'s').value||r.seg===$(p+'s').value)).sort((a,b)=>a[o]==null?1:b[o]==null?-1:big?b[o]-a[o]:a[o]-b[o])};
+const plz=(n,p)=>n==null?'No indica':p==='h'?`${n/12} años`:`${n} meses`;
+const cells=(r,p)=>[r.b,`${r.seg}<small>${r.det}</small>`,`<span class="r">${r.rt}</span>`,r.ct,r.lt||'No detalla',plz(r.plazo,p),r.prima==null?'No indica':r.prima+'%',src(r.src)+(r.note?`<small>${r.note}</small>`:'')];
+const loans=(D,p)=>{const L=pick(D,p);$(p+'t').innerHTML=L.length?table(LH,L.map(r=>cells(r,p))):'<p>Ese banco no publica condiciones para este segmento. Probá con «Todos».</p>'};
+const pay=(P,r,n)=>{const i=r/1200;return i?P*i/(1-Math.pow(1+i,-n)):P/n};
+const eff=(net,c,n)=>{let a=0,b=.1;for(let k=0;k<60;k++){const m=(a+b)/2;(m?c*(1-Math.pow(1+m,-n))/m:c*n)>net?a=m:b=m}return a*1200};
+const MAIN={v:['Marcas en general','Todas las marcas','Credi-Auto, tope general','Auto Ficohsa','Hasta 1 año de antigüedad'],h:null};
+const sim=(D,p)=>{const price=+$(p+'p').value,pr=+$(p+'pr').value,n=Math.round(+$(p+'m').value),out=$(p+'r');
+ if(!(price>0)||!(n>0)||pr<0||pr>=100){out.innerHTML='<p>Escribí un precio, una prima menor de 100% y un plazo válidos.</p>';return}
+ const P=price*(1-pr/100),ok=[],no=[];
+ for(const r of D.filter(r=>r.seg===(p==='v'?'Nuevo':'Vivienda nueva')&&(p==='h'||MAIN.v.includes(r.det)))){
+  const w=[];if(r.rate==null)w.push('no publica su tasa');if(r.plazo&&n>r.plazo)w.push(`su plazo máximo es ${plz(r.plazo,p)}`);if(r.prima!=null&&pr<r.prima)w.push(`pide al menos ${r.prima}% de prima`);
+  if(w.length)no.push(`${r.b}: ${w.join(' y ')}.`);else ok.push({b:r.b,rt:r.rt,rate:r.rate,f:r.com+r.leg})}
+ const tr=parseFloat($(p+'tr').value);if(tr>0)ok.push({b:'Tu oferta',rt:tr.toFixed(2)+'%',rate:tr,f:parseFloat($(p+'tc').value)||0,me:1});
+ for(const o of ok){o.c=pay(P,o.rate,n);o.fee=P*o.f/100;o.e=eff(P-o.fee,o.c,n)}ok.sort((a,b)=>a.e-b.e);
+ out.innerHTML=(ok.length?table(['Banco','Tasa publicada','Cuota mensual','Comisión y legales','Costo anual estimado'],ok.map((o,i)=>[o.me?`<b class="best">${o.b}</b>`:o.b,o.rt,`<span class="r">${money(o.c)}</span>`,money(o.fee),`<b class="${i?'':'best'}">${o.e.toFixed(2)}%</b>`])):'')+(no.length?`<p style="margin-top:12px">Fuera de la simulación. ${no.join(' ')}</p>`:'')+`<p class="mut" style="margin-top:12px">Préstamo de ${money(P)}. Usa la tasa «desde» o el tope publicado, y la comisión y los gastos legales más altos publicados. No incluye seguros, avalúo ni inscripción.</p>`};
+const cdp=()=>{const m=$('cm').value,a=+$('ca').value,t=+$('cp').value,k=M.indexOf(t),cur=m==='USD'?'US$':'C$',best={},miss=[];
+ for(const b of B){const R=C.filter(c=>c[0]===b&&c[1]===m);if(!R.length){miss.push(`${b} no tiene una tabla reciente publicada`);continue}const r=R.filter(c=>a>=c[2]).pop();if(!r){miss.push(`${b} pide al menos ${cur}${R[0][2].toLocaleString('en-US')}`);continue}if(r[3][k]==null){miss.push(`${b} no publica este plazo`);continue}best[b]=r}
+ const L=Object.values(best).sort((x,y)=>y[3][k]-x[3][k]);
+ $('cr').innerHTML=(L.length?table(['Banco','Tasa anual','Interés bruto','Interés neto de IR','Vigencia y fuente'],L.map(c=>{const g=a*c[3][k]/100*t/12,top=c[3][k]===L[0][3][k];return[c[0],`<span class="r ${top?'best':''}">${c[3][k].toFixed(2)}%</span>`,money(g,cur),`<b>${money(g*.85,cur)}</b>`,src(c[4])]})):'<p>Ningún banco publica una tasa para ese monto y plazo.</p>')+(miss.length?`<p class="mut" style="margin-top:12px">${miss.join('. ')}.</p>`:'');
+ $('ch').textContent='Curva completa en '+(m==='USD'?'dólares':'córdobas');
+ const R=C.filter(c=>c[1]===m),mx=M.map((_,i)=>Math.max(...R.map(c=>c[3][i]||0)));
+ $('ct').innerHTML=`<table><thead><tr><th class="name">Banco</th><th>Desde</th>${M.map(x=>`<th>${x} m</th>`).join('')}</tr></thead><tbody>${R.map(c=>`<tr><td class="name">${c[0]}</td><td>${cur}${c[2].toLocaleString('en-US')}</td>${M.map((_,i)=>`<td class="${c[3][i]===mx[i]?'best r':''}">${c[3][i]==null?'–':c[3][i].toFixed(2)+'%'}</td>`).join('')}</tr>`).join('')}</tbody></table>`};
+const AH=['Banco','Cuenta','Tasa C$','Tasa US$','Mínimo','Cargo por saldo bajo','Vigencia y fuente'];
+const accF=()=>A.filter(r=>!$('ab').value||r[0]===$('ab').value);
+const acc=()=>$('at').innerHTML=table(AH,accF().map(r=>[r[0],r[1],`<span class="r">${r[2]}</span>`,`<span class="r">${r[3]}</span>`,r[4],r[5],src(r[7])+(r[6]?`<small>${r[6]}</small>`:'')]));
+const bars=(t,s,L,hi)=>`<section><h3>${t}</h3><small>${s}</small>${L.map(([b,v,x],i)=>v==null?`<div class="b"><span>${b}</span><em>${x}</em></div>`:`<div class="b ${v===L[0][1]?'top':''}"><span>${b}</span><i style="width:${v/15*100}%"></i><b>${x||v.toFixed(2)+'%'}</b></div>`).join('')}</section>`;
+$('trio').innerHTML=bars('Auto nuevo','Tasa anual de entrada; menor es mejor',[['BAC',9.75],['BDF',10.25],['Ficohsa',10.5],['Avanz',10.5],['Banpro',15,'tope 15%'],['LAFISE',null,'No publica su tasa']])
++bars('Vivienda nueva','BAC es de 2025 y BDF de 2024; conviene confirmar',[['BAC',9],['BDF',9],['Ficohsa',10],['Avanz',10],['Banpro',12,'tope 12%'],['LAFISE',null,'No publica su tasa']])
++bars('CDP a 12 meses','US$10,000 en dólares; mayor es mejor',[['LAFISE',5],['BAC',4.5],['BDF',4.5],['Ficohsa',4.5],['Avanz',4],['Banpro',null,'No publica su tasa']]);
+$('nt').innerHTML=table(['Banco','Producto','Qué ofrece','Vigencia','Fuente'],N.map(r=>[r[0],r[1],r[2],r[3],`<a href="${S[r[4]][3]}">Ver en ${r[0]}</a>`]));
+$('ft').innerHTML=table(['Banco','Documento','Fecha'],Object.values(S).map(s=>[s[0],`<a href="${s[3]}">${s[1]}</a>`,s[2]+(s[4]?' <span class="old">Dato antiguo</span>':'')]));
+const copy=async(btn,h,rows)=>{const t=[h,...rows].map(r=>r.join('\t')).join('\n'),o='Copiar tabla para Excel';try{await navigator.clipboard.writeText(t);btn.textContent='Tabla copiada'}catch{btn.textContent='No se pudo copiar'}setTimeout(()=>btn.textContent=o,2500)};
+const CH=[...LH.slice(0,2),'Detalle',...LH.slice(2,7),'Vigencia','Nota','Enlace'];
+for(const[p,D]of[['v',V],['h',H]]){const f=()=>loans(D,p),g=()=>sim(D,p);for(const x of'bso')$(p+x).addEventListener('change',f);for(const x of['p','pr','m','tr','tc'])$(p+x).addEventListener('input',g);
+ $(p+'c').addEventListener('click',e=>copy(e.currentTarget,CH,pick(D,p).map(r=>[r.b,r.seg,r.det,r.rt,r.ct,r.lt||'No detalla',plz(r.plazo,p),r.prima==null?'No indica':r.prima+'%',S[r.src][2],r.note,S[r.src][3]])));f();g()}
+for(const x of['cm','ca','cp'])$(x).addEventListener('input',cdp);
+$('cm').addEventListener('change',()=>{const a=$('ca');if($('cm').value==='COR'&&+a.value===10000)a.value=365000;else if($('cm').value==='USD'&&+a.value===365000)a.value=10000;cdp()});
+$('ab').addEventListener('change',acc);$('ac').addEventListener('click',e=>copy(e.currentTarget,[...AH.slice(0,6),'Nota','Vigencia','Enlace'],accF().map(r=>[...r.slice(0,7),S[r[7]][2],S[r[7]][3]])));
+cdp();acc();
+const route=()=>{const L=[...document.querySelectorAll('#nav a')],h=location.hash,a=L.find(x=>x.getAttribute('href')===h)||L[0];for(const x of L){const on=x===a;on?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current');$('p-'+x.getAttribute('href').slice(1)).classList.toggle('on',on)}};
+addEventListener('hashchange',route);route();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>
